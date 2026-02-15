@@ -2,14 +2,17 @@
   /* Color Palette */
   --bg-dark: #0f0a08;
   --bg-card: #1a1412;
-  --primary: #d4a373; /* Roasted Amber */
-  --secondary: #e9edc9; /* Cream */
-  --accent-ai: #00f5ff; /* AI Glow Cyan */
+  --primary: #d4a373;
+  /* Roasted Amber */
+  --secondary: #e9edc9;
+  /* Cream */
+  --accent-ai: #00f5ff;
+  /* AI Glow Cyan */
   --text-main: #fefae0;
   --text-muted: #a9a29d;
   --glass: rgba(26, 20, 18, 0.7);
   --glass-border: rgba(212, 163, 115, 0.2);
-  
+
   /* Spacing & Sizes */
   --radius: 16px;
   --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
@@ -30,7 +33,9 @@ body {
 }
 
 /* Typography */
-h1, h2, h3 {
+h1,
+h2,
+h3 {
   font-weight: 800;
   line-height: 1.1;
   letter-spacing: -0.02em;
@@ -170,11 +175,11 @@ nav {
   .hero h1 {
     font-size: 2.75rem;
   }
-  
+
   .split-grid {
     grid-template-columns: 1fr;
   }
-  
+
   section {
     padding: 60px 0;
   }
@@ -190,4 +195,118 @@ nav {
 .reveal.active {
   opacity: 1;
   transform: translateY(0);
+}
+
+/* BaristaBot Styles */
+#baristabot-container {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  z-index: 2000;
+}
+
+#baristabot-toggle {
+  border: none;
+  padding: 15px 25px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+#baristabot-window {
+  position: absolute;
+  bottom: 80px;
+  right: 0;
+  width: 350px;
+  height: 500px;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+  background: var(--bg-card);
+  backdrop-filter: blur(20px);
+}
+
+.bot-header {
+  padding: 20px;
+  background: var(--primary);
+  color: var(--bg-dark);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.bot-header h3 {
+  font-size: 1.1rem;
+  margin: 0;
+}
+
+#bot-close {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: var(--bg-dark);
+}
+
+#bot-messages {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.msg {
+  max-width: 85%;
+  padding: 10px 15px;
+  border-radius: 12px;
+  font-size: 0.95rem;
+}
+
+.bot-msg {
+  align-self: flex-start;
+  background: rgba(212, 163, 115, 0.1);
+  color: var(--text-main);
+}
+
+.user-msg {
+  align-self: flex-end;
+  background: var(--primary);
+  color: var(--bg-dark);
+}
+
+.bot-input-area {
+  padding: 20px;
+  display: flex;
+  gap: 10px;
+  border-top: 1px solid var(--glass-border);
+}
+
+#bot-input {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--glass-border);
+  border-radius: 8px;
+  padding: 10px;
+  color: var(--text-main);
+  outline: none;
+}
+
+#bot-send {
+  background: var(--primary);
+  border: none;
+  padding: 0 15px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+@media (max-width: 480px) {
+  #baristabot-window {
+    width: calc(100vw - 40px);
+    right: -10px;
+  }
 }
